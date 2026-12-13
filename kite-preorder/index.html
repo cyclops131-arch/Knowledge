@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0e7cb8">
+  <meta name="description" content="Pre-order kite packs (5 or 10 kites) for pickup in Fremont, CA. Pay at pickup with cash, Zelle or Venmo.">
+  <title>Kite Pre-Orders | Pickup in Fremont</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 5 90 45 50 80 10 45Z' fill='%23f25c54'/%3E%3Cpath d='M50 80q-5 10 5 15' stroke='%23333' fill='none' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <svg class="kite kite-1" viewBox="0 0 100 140" aria-hidden="true">
+      <path d="M50 5 90 50 50 95 10 50Z" fill="#f25c54"/>
+      <path d="M50 5 50 95M10 50h80" stroke="#fff" stroke-width="2" opacity=".6"/>
+      <path d="M50 95q-10 12 4 22t-4 22" stroke="#fff" fill="none" stroke-width="2"/>
+    </svg>
+    <svg class="kite kite-2" viewBox="0 0 100 140" aria-hidden="true">
+      <path d="M50 5 90 50 50 95 10 50Z" fill="#ffd23f"/>
+      <path d="M50 5 50 95M10 50h80" stroke="#fff" stroke-width="2" opacity=".6"/>
+      <path d="M50 95q-10 12 4 22t-4 22" stroke="#fff" fill="none" stroke-width="2"/>
+    </svg>
+    <div class="hero-inner">
+      <p class="eyebrow" id="biz-name">Fremont Kites</p>
+      <h1>Pre-order your kites</h1>
+      <p class="lead" id="tagline">Pre-order your kite packs for January pickup</p>
+      <ul class="facts">
+        <li><strong>Packs of 5 or 10</strong> kites</li>
+        <li><strong>Pickup only</strong> in Fremont</li>
+        <li><strong>Pay at pickup</strong>: cash, Zelle or Venmo</li>
+      </ul>
+      <a class="btn btn-light" href="#order">Start my order</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="card how">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><span>1</span><div><strong>Place your pre-order</strong><br>Choose your packs and a pickup date. No payment now.</div></li>
+        <li><span>2</span><div><strong>Get a confirmation</strong><br>We email your order number and details.</div></li>
+        <li><span>3</span><div><strong>Pick up and pay</strong><br>Meet us at the <span class="js-location">Fremont Library parking lot</span>. Pay by cash, Zelle or Venmo.</div></li>
+      </ol>
+    </section>
+
+    <form id="order" class="card" novalidate>
+      <h2>Your order</h2>
+      <div id="demo-banner" class="banner" hidden>
+        Demo mode: orders are not saved yet. Add your Apps Script URL in <code>config.js</code>.
+      </div>
+
+      <fieldset>
+        <legend>1. Choose packages <small>(minimum 5 kites)</small></legend>
+        <div id="packages" class="packages"></div>
+        <div class="summary" aria-live="polite">
+          <span id="total-kites">0 kites</span>
+          <span id="total-price"></span>
+        </div>
+        <p class="error" id="err-packages" hidden>Please add at least one pack (minimum 5 kites).</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>2. Pick one pickup date</legend>
+        <div id="dates" class="choices" role="radiogroup"></div>
+        <p class="hint">📍 <a id="maps-link" target="_blank" rel="noopener"><span class="js-location"></span></a>. <span id="pickup-note"></span></p>
+        <p class="error" id="err-date" hidden>Please choose a pickup date.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>3. How will you pay at pickup?</legend>
+        <div id="payments" class="choices choices-row" role="radiogroup"></div>
+        <p class="error" id="err-payment" hidden>Please choose a payment method.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>4. Your details</legend>
+        <label for="name">Full name</label>
+        <input id="name" name="name" type="text" autocomplete="name" required maxlength="80">
+        <p class="error" id="err-name" hidden>Please enter your name.</p>
+
+        <label for="phone">Phone number</label>
+        <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(510) 555-0123" required>
+        <p class="error" id="err-phone" hidden>Please enter a 10-digit US phone number.</p>
+
+        <label for="email">Email <small>(for your confirmation)</small></label>
+        <input id="email" name="email" type="email" inputmode="email" autocomplete="email" required maxlength="120">
+        <p class="error" id="err-email" hidden>Please enter a valid email address.</p>
+
+        <label for="notes">Notes <small>(optional)</small></label>
+        <textarea id="notes" name="notes" rows="2" maxlength="300" placeholder="Anything we should know?"></textarea>
+
+        <!-- spam trap: real people never see or fill this -->
+        <input type="text" name="website" id="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      </fieldset>
+
+      <button type="submit" class="btn btn-primary btn-block" id="submit-btn">Place pre-order</button>
+      <p class="fineprint">No payment is taken online. You pay when you pick up your kites.</p>
+      <p class="error center" id="err-submit" hidden></p>
+    </form>
+
+    <section id="confirmation" class="card confirm" hidden tabindex="-1">
+      <div class="check">✓</div>
+      <h2>Pre-order received!</h2>
+      <p>Order number <strong id="c-id"></strong></p>
+      <dl id="c-details"></dl>
+      <p class="hint" id="c-email-note"></p>
+      <button class="btn btn-secondary" id="new-order">Place another order</button>
+    </section>
+
+    <section class="card faq">
+      <h2>Questions</h2>
+      <details><summary>Can I order more than one pack?</summary><p>Yes. Mix 5-kite and 10-kite packs in any quantity. The minimum order is one 5-kite pack.</p></details>
+      <details><summary>Do I pay now?</summary><p>No. Pay at pickup with cash, Zelle or Venmo.</p></details>
+      <details><summary>Is delivery available?</summary><p>No, pickup only, at the Fremont Library parking lot on the date you pick.</p></details>
+      <details><summary>Need to change or cancel?</summary><p>Reply to your confirmation email with your order number.</p></details>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> <span class="js-biz"></span> · Pickup in Fremont, CA</p>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
