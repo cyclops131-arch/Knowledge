@@ -2,7 +2,7 @@
 
 A mobile-friendly website for taking kite pre-orders. Customers pick up and pay in Fremont. Everything runs on free services.
 
-- Packages: **5-kite** and **10-kite** packs. Customers can mix them in any quantity (minimum 5 kites).
+- Packages: **5-kite pack ($20)** and **10-kite pack ($35)**. Customers can mix them in any quantity (minimum 5 kites).
 - Fields we collect: **name, phone, email**, one **pickup date** (Jan 9, 10 or 16), and a **payment method** (Cash / Zelle / Venmo, paid at pickup). Notes are optional.
 - Pickup: Fremont Main Library parking lot. No delivery and no online payment.
 - Orders go into a **Google Sheet**, and the customer gets a **confirmation email**.
@@ -50,7 +50,7 @@ Place a test order with your own email. You should see a new row in the sheet, a
 ## Day-to-day use
 - **See orders:** open the Google Sheet. Use the `Status` column (e.g. `New`, `Picked up`, `Cancelled`) to keep track.
 - **Send pickup times:** reload the sheet, then use **Kite Orders → Send pickup-time email for a date…**. Enter the date (e.g. `2027-01-09`) and the time window. The email goes to everyone with that date, except cancelled orders and anyone already sent one.
-- **Change prices, dates or location:** edit `config.js`, and `VALID_DATES` / `PICKUP_PLACE` in `Code.gs`, so both stay the same.
+- **Change prices, dates or location:** edit `config.js`, and `PRICE_5` / `PRICE_10` / `VALID_DATES` / `PICKUP_PLACE` in `Code.gs`, so both stay the same.
 
 ## SMS / text alerts
 There's **no reliable free way to send SMS to customers**:

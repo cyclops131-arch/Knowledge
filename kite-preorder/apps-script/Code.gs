@@ -18,6 +18,8 @@ const PICKUP_PLACE  = 'Fremont Main Library parking lot, 2400 Stevenson Blvd, Fr
 const VALID_DATES   = ['2027-01-09', '2027-01-10', '2027-01-16'];
 const VALID_PAY     = ['Cash', 'Zelle', 'Venmo'];
 const MAX_PER_PACK  = 20;
+const PRICE_5       = 20;   // $ per 5-kite pack (keep in sync with config.js)
+const PRICE_10      = 35;   // $ per 10-kite pack
 // ====================================================
 
 const SHEET_NAME = 'Orders';
@@ -68,6 +70,7 @@ function validate(o) {
       n5 > MAX_PER_PACK || n10 > MAX_PER_PACK) return 'Invalid package quantity';
   if (n5 * 5 + n10 * 10 < 5) return 'Minimum order is 5 kites';
   o.pack5 = n5; o.pack10 = n10; o.totalKites = n5 * 5 + n10 * 10;
+  o.totalPrice = n5 * PRICE_5 + n10 * PRICE_10;
   if (!o.name || String(o.name).trim().length < 2) return 'Name required';
   if (String(o.phone || '').replace(/\D/g, '').length !== 10) return 'Valid phone required';
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(o.email || '')) return 'Valid email required';
@@ -101,7 +104,7 @@ function packText(o) {
 }
 
 function sendCustomerEmail(o) {
-  const priceLine = o.totalPrice !== '' && o.totalPrice != null ? 'Total due at pickup: $' + o.totalPrice + '\n' : '';
+  const priceLine = 'Total due at pickup: $' + o.totalPrice + '\n';
   const body =
     'Hi ' + o.name + ',\n\n' +
     'Thanks for your kite pre-order! Here are your details:\n\n' +
@@ -128,7 +131,7 @@ function ownerEmail() {
 }
 
 function notifyOwner(o) {
-  const summary = o.orderId + ': ' + o.name + ', ' + o.totalKites + ' kites (' + packText(o) + '), ' +
+  const summary = o.orderId + ': ' + o.name + ', ' + o.totalKites + ' kites (' + packText(o) + '), $' + o.totalPrice + ', ' +
     o.pickupDate + ', ' + o.payment + ', ' + o.phone;
   if (OWNER_EMAIL_ALERTS) try {
     MailApp.sendEmail(ownerEmail(), 'New kite order ' + summary, summary + '\n\nNotes: ' + (o.notes || '-'));
@@ -191,7 +194,7 @@ function sendPickupEmailsPrompt() {
         'Time: ' + time + '\n' +
         'Place: ' + PICKUP_PLACE + '\n' +
         'Order: ' + r[col('Order ID')] + ' (' + r[col('Total Kites')] + ' kites)\n' +
-        'Payment: ' + r[col('Payment')] + ' at pickup\n\n' +
+        'Amount due: $' + r[col('Total Price')] + ' by ' + r[col('Payment')] + '\n\n' +
         'See you there!\n' + BUSINESS_NAME,
     });
     sheet.getRange(i + 1, col('Pickup Email Sent') + 1).setValue(new Date());

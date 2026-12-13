@@ -12,8 +12,8 @@ window.KITE_CONFIG = {
   // Packages. Set price to a number (e.g. 25) to show prices,
   // or null to hide prices ("price confirmed by email").
   packages: [
-    { id: "pack5",  label: "5-Kite Pack",  kites: 5,  price: null },
-    { id: "pack10", label: "10-Kite Pack", kites: 10, price: null },
+    { id: "pack5",  label: "5-Kite Pack",  kites: 5,  price: 20 },
+    { id: "pack10", label: "10-Kite Pack", kites: 10, price: 35 },
   ],
   maxPerPackage: 20,
 
